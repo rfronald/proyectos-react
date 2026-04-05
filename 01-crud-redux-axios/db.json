@@ -1,0 +1,23 @@
+{
+  "employees": [
+    {
+      "name": "0000",
+      "email": "ana@gmail.com",
+      "position": "Devepoler",
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "name": "Pedro",
+      "email": "ana@gmail.com",
+      "position": "Developer"
+    },
+    {
+      "name": "Dino",
+      "email": "perroo@gmail.com",
+      "position": "Perro",
+      "id": "3"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
