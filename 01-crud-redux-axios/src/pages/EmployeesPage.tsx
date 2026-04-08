@@ -10,7 +10,7 @@ export const EmployeesPage = () => {
   const [toggleForm, setToggleForm] = useState<boolean>(false);
   const [selectedEmployeeId, setSelectedEmployeeId] =
     useState<EmployeeId | null>(null);
-
+  const [page, setPage] = useState(0);
   const openForm = () => setToggleForm(true);
   const closeForm = () => {
     setToggleForm(false);
@@ -25,6 +25,7 @@ export const EmployeesPage = () => {
         py: 2,
         width: "100vw",
         height: "100vh",
+        overflow: "auto",
       }}
     >
       <Stack spacing={2}>
@@ -35,8 +36,10 @@ export const EmployeesPage = () => {
           selectedEmployeeId={selectedEmployeeId}
         />
         <PageHeader />
-        <EmployeeToolbar openForm={openForm} />
+        <EmployeeToolbar openForm={openForm} setPage = {setPage} />
         <EmployeesTable
+          page = {page}
+          setPage = {setPage}
           openForm={openForm}
           setSelectedEmployeeId={setSelectedEmployeeId}
         />

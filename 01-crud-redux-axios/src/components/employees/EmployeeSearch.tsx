@@ -1,7 +1,18 @@
 import SearchIcon from "@mui/icons-material/Search";
 import { Box, TextField, InputAdornment } from "@mui/material";
+import { searchEmployees } from "../../features/employees/employeeSlice";
+import { selectSearchTerm } from "../../features/employees/employeesSelectors";
+import { useAppDispatch, useAppSelector } from "../../hooks/typesRedux";
 
-export const EmployeeSearch = () => {
+export const EmployeeSearch = ({ setPage }) => {
+  const inputSearch = useAppSelector(selectSearchTerm);
+  const dispatch = useAppDispatch();
+
+  const handleChange = (e) => {
+    dispatch(searchEmployees(e.target.value));
+    setPage(0);
+  };
+
   return (
     <Box
       component="form"
@@ -12,9 +23,7 @@ export const EmployeeSearch = () => {
         autoFocus
         hiddenLabel
         fullWidth
-        id="EmployeeSearch"
         size="small"
-        placeholder="Search by name ,email, or position..."
         type="text"
         slotProps={{
           input: {
@@ -26,6 +35,11 @@ export const EmployeeSearch = () => {
             inputProps: { autoComplete: "off" },
           },
         }}
+        id="EmployeeSearch"
+        placeholder="Search by name ,email, or position..."
+        name="EmployeeSearch"
+        onChange={handleChange}
+        value={inputSearch}
       />
     </Box>
   );

@@ -1,3 +1,11 @@
+# Ignora carpetas de dependencias en cualquier subproyecto
 **/node_modules/
-**/.env
 **/dist/
+
+# Ignora archivos de variables de entorno (seguridad)
+**/.env
+**/.env.local
+
+# Archivos temporales de sistema
+.DS_Store
+Thumbs.db

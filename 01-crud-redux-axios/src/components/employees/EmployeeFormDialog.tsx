@@ -8,11 +8,8 @@ import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import React, { useEffect, useState } from "react";
 import type { Employee, EmployeeId } from "../../features/employees/types";
-import {
-  selectEmployees,
-  useAppDispatch,
-  useAppSelector,
-} from "../../features/employees/employeesSelectors";
+import { selectEmployeesBase } from "../../features/employees/employeesSelectors";
+import { useAppDispatch, useAppSelector } from "../../hooks/typesRedux";
 import {
   createEmployeeThunk,
   updateEmployeeThunk,
@@ -36,7 +33,7 @@ export const EmployeeFormDialog = ({
   selectedEmployeeId,
 }: Props) => {
   const dispatch = useAppDispatch();
-  const employees = useAppSelector(selectEmployees);
+  const employees = useAppSelector(selectEmployeesBase);
 
   const selectedEmployee = employees.find(
     (employee) => employee.id === selectedEmployeeId,

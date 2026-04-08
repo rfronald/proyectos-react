@@ -10,21 +10,24 @@ import {
   CircularProgress,
   styled,
   TableFooter,
+  TablePagination,
   Typography,
 } from "@mui/material";
 import { EmployeeRow } from "./EmployeeRow";
 import {
-  useAppDispatch,
-  selectEmployees,
   selectLoading,
   selectError,
-  useAppSelector,
+  selectFilteredEmployees,
+  selectPaginatedEmployees,
 } from "../../features/employees/employeesSelectors";
+import { useAppDispatch, useAppSelector } from "../../hooks/typesRedux";
 import { getEmployeesThunk } from "../../features/employees/employeesThunks";
 import type { EmployeeId } from "../../features/employees/types";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 type Props = {
+  page: number;
+  setPage: (page: number) => void;
   openForm: () => void;
   setSelectedEmployeeId: (id: EmployeeId | null) => void;
 };
@@ -44,15 +47,34 @@ const StyledTableCell = styled(TableCell)(({ theme }) => ({
   },
 }));
 
-export const EmployeesTable = ({ openForm, setSelectedEmployeeId }: Props) => {
+export const EmployeesTable = ({
+  page,
+  setPage,
+  openForm,
+  setSelectedEmployeeId,
+}: Props) => {
+  const [rowsPerPage, setRowsPerPage] = useState(5);
+
   const dispatch = useAppDispatch();
-  const employees = useAppSelector(selectEmployees);
   const loading = useAppSelector(selectLoading);
   const error = useAppSelector(selectError);
+  const filteredEmployees = useAppSelector(selectFilteredEmployees);
+  const employees = useAppSelector((state) =>
+    selectPaginatedEmployees(state, page, rowsPerPage),
+  );
 
   useEffect(() => {
     dispatch(getEmployeesThunk());
   }, [dispatch]);
+
+  const handleChangePage = (event: unknown, newPage: number) => {
+    setPage(newPage);
+  };
+
+  const handleChangeRowsPerPage = (e) => {
+    setRowsPerPage(Number(e.target.value));
+    setPage(0);
+  };
 
   return (
     <TableContainer component={Paper} elevation={3}>
@@ -96,10 +118,9 @@ export const EmployeesTable = ({ openForm, setSelectedEmployeeId }: Props) => {
           )}
           {!loading &&
             !error &&
-            employees.map((employee, index) => (
+            employees.map((employee) => (
               <EmployeeRow
                 key={employee.id}
-                index={index}
                 employee={employee}
                 openForm={openForm}
                 setSelectedEmployeeId={setSelectedEmployeeId}
@@ -108,9 +129,16 @@ export const EmployeesTable = ({ openForm, setSelectedEmployeeId }: Props) => {
         </TableBody>
         <TableFooter>
           <TableRow>
-            <TableCell colSpan={5} sx={{ py: 1 }}>
-              Showing {employees.length} of {employees.length} records
-            </TableCell>
+            <TablePagination
+              rowsPerPageOptions={[5, 10, 25]}
+              // labelRowsPerPage="Filas por páginas:"
+              colSpan={5}
+              count={filteredEmployees.length}
+              rowsPerPage={rowsPerPage}
+              page={page}
+              onPageChange={handleChangePage}
+              onRowsPerPageChange={handleChangeRowsPerPage}
+            />
           </TableRow>
         </TableFooter>
       </Table>

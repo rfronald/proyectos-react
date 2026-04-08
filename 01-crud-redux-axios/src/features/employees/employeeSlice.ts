@@ -9,7 +9,6 @@ import {
 
 const initialState: EmployeeState = {
   employees: [],
-  filteredEmployees: [],
   searchTerm: "",
   loading: false,
   error: null,
@@ -18,7 +17,12 @@ const initialState: EmployeeState = {
 export const employeesSlice = createSlice({
   name: "employees",
   initialState,
-  reducers: {},
+  reducers: {
+    searchEmployees: (state, action) => {
+      // console.log("slice:", action.payload);
+      state.searchTerm = action.payload;
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(getEmployeesThunk.pending, (state) => {
@@ -27,7 +31,6 @@ export const employeesSlice = createSlice({
       })
       .addCase(getEmployeesThunk.fulfilled, (state, action) => {
         state.employees = action.payload;
-        state.filteredEmployees = action.payload;
         state.loading = false;
       })
       .addCase(getEmployeesThunk.rejected, (state, action) => {
@@ -46,15 +49,14 @@ export const employeesSlice = createSlice({
           }
           return employee;
         });
-        state.filteredEmployees = state.employees;
       })
       .addCase(deleteEmployeeThunk.fulfilled, (state, action) => {
         state.employees = state.employees.filter(
           (employee) => employee.id !== action.payload,
         );
-        state.filteredEmployees = state.employees;
       });
   },
 });
 
+export const { searchEmployees } = employeesSlice.actions;
 export default employeesSlice.reducer;

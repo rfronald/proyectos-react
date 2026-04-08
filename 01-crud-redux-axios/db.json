@@ -1,22 +1,286 @@
 {
   "employees": [
     {
-      "name": "0000",
-      "email": "ana@gmail.com",
-      "position": "Devepoler",
+      "name": "Ronald",
+      "email": "ronald@gmail.com",
+      "position": "Designer",
       "id": "1"
     },
     {
-      "id": "2",
       "name": "Pedro",
-      "email": "ana@gmail.com",
-      "position": "Developer"
+      "email": "pedro@gmail.com",
+      "position": "Designer",
+      "id": "2"
     },
     {
-      "name": "Dino",
-      "email": "perroo@gmail.com",
-      "position": "Perro",
-      "id": "3"
+      "name": "Sofia",
+      "email": "sofia@gmail.com",
+      "position": "Frontend Developer",
+      "id": "5"
+    },
+    {
+      "name": "Lucia",
+      "email": "lucia@gmail.com",
+      "position": "UX Designer",
+      "id": "7"
+    },
+    {
+      "name": "Marcos",
+      "email": "marcos@gmail.com",
+      "position": "Project Manager",
+      "id": "8"
+    },
+    {
+      "name": "Elena",
+      "email": "elena@gmail.com",
+      "position": "QA Engineer",
+      "id": "9"
+    },
+    {
+      "name": "Javier",
+      "email": "javier@gmail.com",
+      "position": "Designer",
+      "id": "10"
+    },
+    {
+      "name": "Marta",
+      "email": "marta@gmail.com",
+      "position": "UI Designer",
+      "id": "11"
+    },
+    {
+      "name": "Ricardo",
+      "email": "ricardo@gmail.com",
+      "position": "Full Stack Developer",
+      "id": "12"
+    },
+    {
+      "name": "Ana",
+      "email": "ana@gmail.com",
+      "position": "Data Scientist",
+      "id": "13"
+    },
+    {
+      "name": "Pablo",
+      "email": "pablo@gmail.com",
+      "position": "Scrum Master",
+      "id": "14"
+    },
+    {
+      "name": "Julia",
+      "email": "julia@gmail.com",
+      "position": "Product Owner",
+      "id": "15"
+    },
+    {
+      "name": "Tomas",
+      "email": "tomas@gmail.com",
+      "position": "Cloud Architect",
+      "id": "16"
+    },
+    {
+      "name": "Irene",
+      "email": "irene@gmail.com",
+      "position": "Security Analyst",
+      "id": "17"
+    },
+    {
+      "name": "Hugo",
+      "email": "hugo@gmail.com",
+      "position": "Mobile Developer",
+      "id": "18"
+    },
+    {
+      "name": "Sara",
+      "email": "sara@gmail.com",
+      "position": "Graphic Designer",
+      "id": "19"
+    },
+    {
+      "name": "Diego",
+      "email": "diego@gmail.com",
+      "position": "System Administrator",
+      "id": "20"
+    },
+    {
+      "name": "Paula",
+      "email": "paula@gmail.com",
+      "position": "Content Strategist",
+      "id": "21"
+    },
+    {
+      "name": "Mateo",
+      "email": "mateo@gmail.com",
+      "position": "Database Administrator",
+      "id": "22"
+    },
+    {
+      "name": "Beatriz",
+      "email": "beatriz@gmail.com",
+      "position": "Marketing Specialist",
+      "id": "23"
+    },
+    {
+      "name": "Nicolas",
+      "email": "nicolas@gmail.com",
+      "position": "SEO Specialist",
+      "id": "24"
+    },
+    {
+      "name": "Clara",
+      "email": "clara@gmail.com",
+      "position": "HR Manager",
+      "id": "25"
+    },
+    {
+      "name": "Adrian",
+      "email": "adrian@gmail.com",
+      "position": "Business Analyst",
+      "id": "26"
+    },
+    {
+      "name": "Valeria",
+      "email": "valeria@gmail.com",
+      "position": "Copywriter",
+      "id": "27"
+    },
+    {
+      "name": "Fernando",
+      "email": "fernando@gmail.com",
+      "position": "Tech Lead",
+      "id": "28"
+    },
+    {
+      "name": "Monica",
+      "email": "monica@gmail.com",
+      "position": "Support Engineer",
+      "id": "29"
+    },
+    {
+      "name": "Luis",
+      "email": "luis@gmail.com",
+      "position": "Hardware Engineer",
+      "id": "30"
+    },
+    {
+      "name": "Gabriela",
+      "email": "gabriela@gmail.com",
+      "position": "Motion Designer",
+      "id": "31"
+    },
+    {
+      "name": "Jorge",
+      "email": "jorge@gmail.com",
+      "position": "Network Engineer",
+      "id": "32"
+    },
+    {
+      "name": "Carmen",
+      "email": "carmen@gmail.com",
+      "position": "Financial Analyst",
+      "id": "33"
+    },
+    {
+      "name": "Raul",
+      "email": "raul@gmail.com",
+      "position": "Sales Executive",
+      "id": "34"
+    },
+    {
+      "name": "Natalia",
+      "email": "natalia@gmail.com",
+      "position": "Account Manager",
+      "id": "35"
+    },
+    {
+      "name": "Samuel",
+      "email": "samuel@gmail.com",
+      "position": "AI Research Engineer",
+      "id": "36"
+    },
+    {
+      "name": "Andrea",
+      "email": "andrea@gmail.com",
+      "position": "Social Media Manager",
+      "id": "37"
+    },
+    {
+      "name": "Victor",
+      "email": "victor@gmail.com",
+      "position": "Legal Consultant",
+      "id": "38"
+    },
+    {
+      "name": "Isabel",
+      "email": "isabel@gmail.com",
+      "position": "Office Administrator",
+      "id": "39"
+    },
+    {
+      "name": "Oscar",
+      "email": "oscar@gmail.com",
+      "position": "Game Developer",
+      "id": "40"
+    },
+    {
+      "name": "Laura",
+      "email": "laura@gmail.com",
+      "position": "Customer Success",
+      "id": "41"
+    },
+    {
+      "name": "Emilio",
+      "email": "emilio@gmail.com",
+      "position": "Site Reliability Engineer",
+      "id": "42"
+    },
+    {
+      "name": "Daniela",
+      "email": "daniela@gmail.com",
+      "position": "Data Analyst",
+      "id": "43"
+    },
+    {
+      "name": "Manuel",
+      "email": "manuel@gmail.com",
+      "position": "Systems Integrator",
+      "id": "44"
+    },
+    {
+      "name": "Rosa",
+      "email": "rosa@gmail.com",
+      "position": "IT Director",
+      "id": "45"
+    },
+    {
+      "name": "Gonzalo",
+      "email": "gonzalo@gmail.com",
+      "position": "QA Lead",
+      "id": "48"
+    },
+    {
+      "name": "Alicia",
+      "email": "alicia@gmail.com",
+      "position": "Technical Writer",
+      "id": "49"
+    },
+    {
+      "name": "Roberto",
+      "email": "roberto@gmail.com",
+      "position": "Executive Assistant",
+      "id": "50"
+    },
+    {
+      "name": "prueba",
+      "email": "prueba@gmail.com",
+      "position": "Designer example",
+      "id": "28d7"
+    },
+    {
+      "id": "d7bf",
+      "name": "new",
+      "email": "new@gmail.com",
+      "position": "Designer"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -2,7 +2,7 @@ import { Paper } from "@mui/material";
 import { EmployeeSearch } from "./EmployeeSearch";
 import { AddEmployeeButton } from "./AddEmployeeButton";
 
-export const EmployeeToolbar = ({ openForm }) => {
+export const EmployeeToolbar = ({ openForm, setPage }) => {
   return (
     <Paper
       elevation={3}
@@ -14,7 +14,7 @@ export const EmployeeToolbar = ({ openForm }) => {
         flexDirection: { xs: "column", md: "row" },
       }}
     >
-      <EmployeeSearch />
+      <EmployeeSearch setPage={setPage} />
       <AddEmployeeButton openForm={openForm} />
     </Paper>
   );

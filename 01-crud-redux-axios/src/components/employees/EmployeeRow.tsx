@@ -4,7 +4,7 @@ import Button from "@mui/material/Button";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { Stack } from "@mui/material";
-import { useAppDispatch } from "../../features/employees/employeesSelectors";
+import { useAppDispatch } from "../../hooks/typesRedux";
 import { deleteEmployeeThunk } from "../../features/employees/employeesThunks";
 import type {
   EmployeeId,
@@ -12,21 +12,19 @@ import type {
 } from "../../features/employees/types";
 
 type Props = {
-  index: number;
   employee: EmployeeWithId;
   openForm: () => void;
   setSelectedEmployeeId: (id: EmployeeId | null) => void;
 };
 
 export const EmployeeRow = ({
-  index,
   employee,
   openForm,
   setSelectedEmployeeId,
 }: Props) => {
   const dispatch = useAppDispatch();
   const { id, name, email, position } = employee;
-  
+
   const handleUpdate = () => {
     setSelectedEmployeeId(id);
     openForm();
@@ -40,7 +38,7 @@ export const EmployeeRow = ({
     <>
       <TableRow sx={{ "&:last-child td, &:last-child th": { border: 0 } }}>
         <TableCell component="th" scope="row">
-          {index + 1}
+          {id}
         </TableCell>
         <TableCell align="left" sx={{ fontWeight: "bold" }}>
           {name}
